@@ -1,7 +1,10 @@
 const express = require("express");
 const router = express.Router();
-const { handlePNRMessage } = require("../controllers/controller_PNR");
 
-router.post("/whatsapp", handlePNRMessage);
+// Import the new menu controller
+const { handleWhatsAppMessage } = require("../controllers/controller_MENU");
+
+// Use the new handler
+router.post("/whatsapp", handleWhatsAppMessage);
 
 module.exports = router;
