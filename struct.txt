@@ -1,0 +1,19 @@
+actually i did a lil bit of renaming of files to make it more sense 
+
+> WHATSAPP_BOT
+   > controllers
+      - controller_PNR.js
+   > routes
+      - whatsapp.js
+   > services
+      - service_PNR.js
+   > templates
+      - template_PNR.js
+   > utility
+      - validate.js
+   - .env
+   - .gitignore
+   - nodemon.json
+   - package-lock.json
+   - package.json
+   - server.js

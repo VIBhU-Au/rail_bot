@@ -1,0 +1,68 @@
+# =========================
+# Node modules & dependencies
+# =========================
+node_modules
+/node_modules
+node_modules/           # same as your version, standard Node.js deps
+**/node_modules/        # covers nested node_modules in monorepos, same as yours
+
+# =========================
+# Build output / production
+# =========================
+build/                  # your version had /build, now catches any build folder at repo root
+dist/                   # new: commonly used for compiled JS/TS output
+frontend/build/         # same as yours
+backend/build/          # same as yours
+.next/                  # new: Next.js build folder
+out/                    # new: Next.js export folder
+*.tsbuildinfo           # new: TypeScript incremental build files
+
+# =========================
+# Environment / secrets
+# =========================
+.env                    # same as yours
+.env.*                  # more aggressive: ignores any env variants
+!.env.example           # new: preserves example env for onboarding
+*.local                 # new: covers .env.local and other *.local files without listing each
+
+# =========================
+# Logs
+# =========================
+npm-debug.log*           # same
+yarn-debug.log*          # same
+yarn-error.log*          # same
+pnpm-debug.log*          # new: pnpm users sometimes generate debug logs
+
+# =========================
+# Coverage / tests
+# =========================
+coverage/               # same
+*.lcov                  # new: ignores lcov coverage reports
+
+# =========================
+# OS-specific files
+# =========================
+.DS_Store               # same
+Thumbs.db               # new: Windows equivalent of .DS_Store
+
+# =========================
+# Editor & IDE settings
+# =========================
+.vscode/                # new: ignores VS Code workspace settings
+.idea/                  # new: IntelliJ/WebStorm IDE files
+*.sublime-workspace     # new: Sublime project/workspace
+*.sublime-project       # same
+
+# =========================
+# Package managers / lock files (optional)
+# =========================
+.pnp/                   # same
+.pnp.js                 # same
+
+# =========================
+# Misc
+# =========================
+*.swp                   # new: Vim swap files
+*.bak                   # new: backup files
+*.tmp                   # new: temp files
+struct.txt              # new: Project Structure
