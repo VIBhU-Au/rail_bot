@@ -66,3 +66,6 @@ Thumbs.db               # new: Windows equivalent of .DS_Store
 *.bak                   # new: backup files
 *.tmp                   # new: temp files
 struct.txt              # new: Project Structure
+
+.env
+.env.*
