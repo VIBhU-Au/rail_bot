@@ -1,5 +1,11 @@
+// utility/validate.js
+
 function isValidPNR(pnr) {
   return /^\d{10}$/.test(pnr);
 }
 
-module.exports = { isValidPNR };
+function isValidTrainNo(trainNo) {
+  return /^\d{5}$/.test(trainNo);
+}
+
+module.exports = { isValidPNR, isValidTrainNo };
