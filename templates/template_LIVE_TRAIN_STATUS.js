@@ -1,45 +1,64 @@
+// working version
+
 function formatLiveTrainStatus(data) {
-    if (!data) return "No live status available.";
+    if (!data || typeof data !== "object") return "⚠️ No live status available.";
 
     const {
-        train_name,
-        train_number,
-        source_stn_name,
-        dest_stn_name,
-        status_as_of,
-        current_station_name,
-        delay,
-        train_start_date,
-        upcoming_stations
+        train_name = "N/A",
+        train_number = "N/A",
+        train_start_date = "N/A",
+        source_stn_name = "N/A",
+        dest_stn_name = "N/A",
+        current_location_info = [],
+        upcoming_stations = []
     } = data;
 
-    let message = `🚂 Live Train Status
-━━━━━━━━━━━━━━━━━━━━━━━
-🚂 ${train_name} (${train_number})
-📅 Date: ${train_start_date}
-🛤️ Route: ${source_stn_name} → ${dest_stn_name}
+    const safeLoc = Array.isArray(current_location_info) ? current_location_info : [];
 
-📍 Current Location: ${current_station_name || "N/A"}
-⌛ Delay: ${delay || 0} minutes
-⏰ Last Updated: ${status_as_of || "N/A"}
+    const type1 = safeLoc.find(x => x?.type === 1) || {}; // last checkpoint
+    const type2 = safeLoc.filter(x => x?.type === 2) || []; // distance to next
+    const type3 = safeLoc.filter(x => x?.type === 3) || []; // minor stops
+    const type4 = safeLoc.find(x => x?.type === 4) || {}; // actual location
 
+    const currentLocation = type4?.readable_message || "Unknown";
+    const lastUpdated = type1?.label || "Unknown";
+    const delay = type4?.hint || type1?.hint || "Unknown";
+    const direction = type4?.hint?.includes("Travelling") ? type4.hint.replace("Travelling ", "🧭 ") : "";
+
+    let message = `🚂 *${train_name}* (${train_number})
+🗓️ *Date:* ${train_start_date}
+🛤️ *Route:* ${source_stn_name} → ${dest_stn_name}
+
+📍 *Current Location:* ${currentLocation}
+⏰ *Last Update:* ${lastUpdated}
+⌛ *Delay:* ${delay} ${direction}
 `;
 
-// UPCOMING STATIONS
-if (Array.isArray(upcoming_stations) && upcoming_stations.length > 1) {
-    message += "🔜 Upcoming Stations:\n";
+    // Upcoming stations (max 3)
+    const nextStops = (upcoming_stations.length > 0 ? upcoming_stations : type2)
+        .filter(st => st && (st.station_name || st.readable_message)) // <-- only keep valid stations
+        .slice(0, 3);
 
-    // skip index 0 → always garbage from API
-    upcoming_stations.slice(1).forEach((st, index) => {
-        const pf = st.platform_number && st.platform_number > 0 ? st.platform_number : "N/A";
+    if (nextStops.length) {
+        message += `\n🔜 *Next Stops:*\n`;
+        nextStops.forEach((st, idx) => {
+            const name = st.station_name || st.readable_message || "N/A";
+            const distance = st.distance_from_source != null ? `${st.distance_from_source} km` : "? km";
+            const eta = st.eta ? `⏰ ETA: ${st.eta}` : "";
+            const stopDelay = st.arrival_delay ? `⚠️ Delay: ${st.arrival_delay}` : "";
+            const platform = st.platform_number ? `🚉 Platform: ${st.platform_number}` : "";
 
-        message += `${index + 1}. ${st.station_name} – ${st.distance_from_source} km left (PF: ${pf})\n`;
-        message += `⏰ ETA: ${st.eta || "N/A"} (Delay: ${st.arrival_delay || 0} mins)\n\n`;
-    });
-} else {
-    message += "🔜 No upcoming stations info available.\n";
-}
+            message += `${idx + 1}. ${name} → ${distance} ${eta} ${stopDelay} ${platform}\n`;
+        });
+    } else {
+        message += `\n🔜 No upcoming stations available.\n`;
+    }
+
+    message += `\nℹ️ *Note:* Status & platform info are crowd-sourced. Always recheck at station for final confirmation.`;
+
     return message.trim();
 }
 
 module.exports = { formatLiveTrainStatus };
+
+// working version

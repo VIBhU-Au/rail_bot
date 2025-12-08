@@ -2,10 +2,13 @@ actually i did a lil bit of renaming of files to make it more sense
 
 > WHATSAPP_BOT
    > controllers
+      - controller_LIVE_TRAIN_STATUS.js
+      - controller_MENU.js
       - controller_PNR.js
    > routes
       - whatsapp.js
    > services
+      - service_LIVE_TRAIN_STATUS.js
       - service_PNR.js
       - service_TRAIN_BETWEEN_STATION.js
    > templates

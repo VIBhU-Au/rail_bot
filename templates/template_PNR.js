@@ -1,26 +1,26 @@
 function formatPNR(data) {
-  const pnr = data.Pnr;
-  const train = `${data.TrainNo} - ${data.TrainName}`;
-  const doj = data.Doj;
-  const bookingDate = data.BookingDate;
-  const from = `${data.FromDetails.stationName} (${data.From})`;
-  const to = `${data.ToDetails.stationName} (${data.To})`;
-  const boarding = `${data.BoardingPointDetails.stationName}`;
-  const departure = data.DepartureTime;
-  const arrival = data.ArrivalTime;
-  const duration = data.Duration;
-  const platform = data.ExpectedPlatformNo;
-  const fare = data.TicketFare;
-  const quota = data.Quota;
+   const pnr = data.Pnr;
+   const train = `${data.TrainNo} - ${data.TrainName}`;
+   const doj = data.Doj;
+   const bookingDate = data.BookingDate;
+   const from = `${data.FromDetails.stationName} (${data.From})`;
+   const to = `${data.ToDetails.stationName} (${data.To})`;
+   const boarding = `${data.BoardingPointDetails.stationName}`;
+   const departure = data.DepartureTime;
+   const arrival = data.ArrivalTime;
+   const duration = data.Duration;
+   const platform = data.ExpectedPlatformNo;
+   const fare = data.TicketFare;
+   const quota = data.Quota;
 
-  let passengerText = "";
-  data.PassengerStatus.forEach((p, i) => {
-    passengerText += `\n👤 Passenger ${i + 1}:\n   • Status: ${p.CurrentStatus}\n   • Coach: ${p.Coach}\n   • Berth: ${p.Berth}\n`;
-  });
+   let passengerText = "";
+   data.PassengerStatus.forEach((p, i) => {
+      passengerText += `\n👤 Passenger ${i + 1}:\n   • Status: ${p.CurrentStatus}\n   • Coach: ${p.Coach}\n   • Berth: ${p.Berth}\n`;
+   });
 
-  const coachPosition = data.CoachPosition || "";
+   const coachPosition = data.CoachPosition || "";
 
-  return `🎫 PNR Details (${pnr})
+   return `🎫 PNR Details (${pnr})
 ━━━━━━━━━━━━━━━━━━━━━━━━
 🚂 Train Information
    • Train: ${train}
@@ -46,6 +46,7 @@ function formatPNR(data) {
 
 ${passengerText}
 
-Coach Position:🚂 ${coachPosition} 🔚`;}
+Coach Position:🚂 ${coachPosition} 🔚`;
+}
 
 module.exports = { formatPNR };

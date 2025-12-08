@@ -1,6 +1,13 @@
 {
-  "watch": ["controllers", "services", "templates", "routes"],
+  "watch": [
+    "controllers",
+    "services",
+    "templates",
+    "routes"
+  ],
   "ext": "js,json",
-  "ignore": ["node_modules"],
+  "ignore": [
+    "node_modules"
+  ],
   "exec": "node server.js"
 }
