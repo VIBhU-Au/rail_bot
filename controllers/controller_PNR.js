@@ -9,7 +9,7 @@ async function handlePNRMessage(req, res) {
   const twiml = new MessagingResponse();
   const pnr = req.body.Body.trim();
 
-  console.log("CLIENT:", pnr);
+  console.log("CLIENT:", pnr);  
 
   if (!isValidPNR(pnr)) {
     const msg = "Invalid PNR. It must be a 10-digit number.";
